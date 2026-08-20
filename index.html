@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vindoro Wealth — Multi Family Office para Médicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --navy-950:#0a1a26;
+    --navy-900:#0d2334;
+    --navy-800:#132e41;
+    --navy-700:#1f4359;
+    --navy-600:#2b5a75;
+    --cream:#f4eee2;
+    --cream-dim:#c7c0b1;
+    --gold:#b08d57;
+    --gold-soft:#d9c9a8;
+    --clay:#b5695a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--navy-900);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .font-serif-vd{font-family:'Playfair Display',serif;}
+  ::selection{background:var(--gold);color:var(--navy-950);}
+
+  .noise{
+    position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .eyebrow{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:.72rem; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--gold-soft);
+  }
+
+  .rule-pulse{
+    width:100%; height:1px; opacity:.28;
+  }
+
+  a.link-underline{position:relative; text-decoration:none;}
+  a.link-underline::after{
+    content:''; position:absolute; left:0; bottom:-3px; width:100%; height:1px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.link-underline:hover::after{transform:scaleX(1);}
+
+  .btn-gold{
+    background:var(--gold); color:var(--navy-950); font-weight:600;
+    transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s cubic-bezier(.22,1,.36,1), background .3s ease;
+    box-shadow:0 8px 24px -8px rgba(176,141,87,.45);
+  }
+  .btn-gold:hover{transform:translateY(-2px); background:var(--gold-soft); box-shadow:0 14px 32px -10px rgba(176,141,87,.6);}
+  .btn-gold:active{transform:translateY(0);}
+  .btn-gold:focus-visible{outline:2px solid var(--gold-soft); outline-offset:3px;}
+
+  .btn-ghost{
+    border:1px solid rgba(244,238,226,.28); color:var(--cream);
+    transition:transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease, background .3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold-soft); background:rgba(244,238,226,.04); transform:translateY(-2px);}
+  .btn-ghost:focus-visible{outline:2px solid var(--gold-soft); outline-offset:3px;}
+
+  .card{
+    background:linear-gradient(160deg, rgba(244,238,226,.05), rgba(244,238,226,.015));
+    border:1px solid rgba(244,238,226,.1);
+    transition:transform .4s cubic-bezier(.22,1,.36,1), border-color .4s ease, background .4s ease;
+  }
+  .card:hover{transform:translateY(-6px); border-color:rgba(176,141,87,.4); background:linear-gradient(160deg, rgba(244,238,226,.08), rgba(244,238,226,.02));}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  #pulse-path{
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.6s cubic-bezier(.22,1,.36,1) .4s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .icon-pulse{width:28px; height:28px; flex-shrink:0;}
+
+  .num-eyebrow{font-family:'Playfair Display',serif; font-style:italic; color:var(--gold-soft); font-size:1rem;}
+
+  .glow{
+    position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none; opacity:1; transform:none;}
+    #pulse-path{animation:none; stroke-dashoffset:0;}
+    .btn-gold:hover, .btn-ghost:hover, .card:hover{transform:none;}
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 left-0 right-0 z-50">
+  <div class="backdrop-blur-md bg-[#0d2334]/75 border-b border-white/[.06]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3" aria-label="Vindoro Wealth — início">
+        <svg width="34" height="34" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="53" fill="none" stroke="#f4eee2" stroke-width="3.6"/>
+          <path d="M39 40 L60 82 L81 40" fill="none" stroke="#f4eee2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="32" r="4.6" fill="#f4eee2"/>
+        </svg>
+        <span class="font-serif-vd text-xl tracking-tight" style="color:var(--cream)">Vindoro <span style="color:var(--gold-soft)" class="text-sm align-top tracking-[.3em] font-sans font-semibold not-italic">WEALTH</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9 text-sm" style="color:var(--cream-dim)">
+        <a href="#diferenciais" class="link-underline hover:text-[var(--cream)]">Diferenciais</a>
+        <a href="#especialidades" class="link-underline hover:text-[var(--cream)]">Especialidades</a>
+        <a href="#sobre" class="link-underline hover:text-[var(--cream)]">Sobre</a>
+        <a href="#contato" class="link-underline hover:text-[var(--cream)]">Contato</a>
+      </nav>
+      <a href="#contato" class="btn-gold text-sm px-5 py-2.5 rounded-full">Agendar conversa</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative pt-40 pb-28 lg:pt-52 lg:pb-40 overflow-hidden">
+  <div class="glow w-[520px] h-[520px] -top-40 -left-40" style="background:radial-gradient(circle, rgba(176,141,87,.16), transparent 70%)"></div>
+  <div class="glow w-[600px] h-[600px] top-20 right-[-220px]" style="background:radial-gradient(circle, rgba(31,67,89,.5), transparent 70%)"></div>
+  <div class="noise"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+    <div class="max-w-3xl">
+      <p class="eyebrow reveal">Multi Family Office para médicos</p>
+      <h1 class="font-serif-vd font-semibold text-[2.6rem] leading-[1.12] sm:text-6xl sm:leading-[1.08] mt-6 reveal" style="letter-spacing:-0.01em">
+        Seu dinheiro merece <em class="not-italic" style="color:var(--gold-soft)">o mesmo cuidado</em> que seus pacientes.
+      </h1>
+      <p class="mt-7 text-lg leading-[1.7] max-w-xl reveal" style="color:var(--cream-dim)">
+        A Vindoro Wealth organiza sua vida financeira com a mesma precisão que você aplica na medicina — um plano construído a quatro mãos, para que o dinheiro se torne um aliado silencioso na liberdade do seu tempo e no cuidado da sua família.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4 reveal">
+        <a href="#contato" class="btn-gold px-7 py-3.5 rounded-full text-[15px]">Agendar uma conversa</a>
+        <a href="#sobre" class="btn-ghost px-7 py-3.5 rounded-full text-[15px]">Conhecer a Vindoro</a>
+      </div>
+      <p class="mt-8 text-xs tracking-[.14em] uppercase reveal" style="color:var(--cream-dim); opacity:.75">
+        Certificações CVM &amp; ANBIMA &nbsp;·&nbsp; Atendimento individualizado e sigiloso
+      </p>
+    </div>
+  </div>
+
+  <!-- signature pulse-line: cardiogram becoming a wealth curve -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-20 reveal">
+    <svg viewBox="0 0 1200 160" class="w-full h-auto" preserveAspectRatio="none" aria-hidden="true">
+      <path id="pulse-path" d="M0,110 L160,110 L190,110 L210,60 L230,140 L250,90 L270,110 L420,110
+        L450,108 L480,95 L520,100 L560,80 L610,88 L660,60 L720,68 L780,40 L850,46 L920,20 L1000,26 L1080,8 L1200,14"
+        fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section id="diferenciais" class="relative py-28 lg:py-36 border-t border-white/[.06]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow">O diagnóstico</p>
+      <h2 class="font-serif-vd font-semibold text-3xl sm:text-[2.6rem] leading-[1.15] mt-5" style="letter-spacing:-0.01em">
+        Você já percebeu que só trabalhar mais não resolve.
+      </h2>
+      <p class="mt-6 text-base leading-[1.75]" style="color:var(--cream-dim)">
+        Você ama a medicina — não é isso que quer largar. Mas quer menos dependência de plantões e cirurgias para sustentar o padrão de vida, mais tempo com a família e mais segurança para o futuro. O problema nunca foi trabalhar pouco. Foi não ter um plano.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-16">
+      <div class="card rounded-2xl p-8 reveal">
+        <span class="num-eyebrow">01</span>
+        <h3 class="font-serif-vd text-xl mt-4 mb-3">Construído a quatro mãos</h3>
+        <p class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">Atendimento 100% individualizado. Nada de carteira-modelo — o plano nasce da sua rotina, seus objetivos e sua fase de carreira.</p>
+      </div>
+      <div class="card rounded-2xl p-8 reveal">
+        <span class="num-eyebrow">02</span>
+        <h3 class="font-serif-vd text-xl mt-4 mb-3">Feito por quem entende a rotina médica</h3>
+        <p class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">O fundador é médico. Conhece de perto as dores, os plantões e a falta de tempo — e planeja com essa realidade em mente, não contra ela.</p>
+      </div>
+      <div class="card rounded-2xl p-8 reveal">
+        <span class="num-eyebrow">03</span>
+        <h3 class="font-serif-vd text-xl mt-4 mb-3">Certificações oficiais</h3>
+        <p class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">Habilitações CVM e ANBIMA respaldam cada recomendação — técnica e responsabilidade acima de tudo.</p>
+      </div>
+      <div class="card rounded-2xl p-8 reveal">
+        <span class="num-eyebrow">04</span>
+        <h3 class="font-serif-vd text-xl mt-4 mb-3">Fé, família e propósito</h3>
+        <p class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">O plano financeiro não existe isolado da sua vida. Ele serve à sua vocação, à sua família e ao que você acredita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES ============ -->
+<section id="especialidades" class="relative py-28 lg:py-36 border-t border-white/[.06]" style="background:var(--navy-800)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 reveal">
+      <div class="max-w-xl">
+        <p class="eyebrow">Onde atuamos</p>
+        <h2 class="font-serif-vd font-semibold text-3xl sm:text-[2.6rem] leading-[1.15] mt-5" style="letter-spacing:-0.01em">
+          Cinco frentes. Um único plano.
+        </h2>
+      </div>
+      <p class="max-w-sm text-[15px] leading-[1.7]" style="color:var(--cream-dim)">
+        Cada frente resolve uma parte do quebra-cabeça financeiro do médico — juntas, formam um plano coeso, não peças soltas.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px mt-16 rounded-2xl overflow-hidden border border-white/[.08]" style="background:rgba(244,238,226,.08)">
+      <div class="p-8 lg:p-9 reveal" style="background:var(--navy-800)">
+        <svg class="icon-pulse mb-5" viewBox="0 0 28 28" fill="none"><path d="M2 20h4l3-9 4 14 3-11 3 6h7" stroke="#b08d57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-serif-vd text-lg mb-2.5">Renda Fixa</h3>
+        <p class="text-sm leading-[1.7]" style="color:var(--cream-dim)">A base de segurança e liquidez do seu patrimônio, calibrada ao seu horizonte.</p>
+      </div>
+      <div class="p-8 lg:p-9 reveal" style="background:var(--navy-800)">
+        <svg class="icon-pulse mb-5" viewBox="0 0 28 28" fill="none"><path d="M2 20h4l3-9 4 14 3-11 3 6h7" stroke="#b08d57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-serif-vd text-lg mb-2.5">Renda Variável</h3>
+        <p class="text-sm leading-[1.7]" style="color:var(--cream-dim)">Exposição a crescimento com critério — sem apostas, com estratégia de longo prazo.</p>
+      </div>
+      <div class="p-8 lg:p-9 reveal" style="background:var(--navy-800)">
+        <svg class="icon-pulse mb-5" viewBox="0 0 28 28" fill="none"><path d="M2 20h4l3-9 4 14 3-11 3 6h7" stroke="#b08d57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-serif-vd text-lg mb-2.5">Internacional / Offshore</h3>
+        <p class="text-sm leading-[1.7]" style="color:var(--cream-dim)">Proteção patrimonial e diversificação geográfica fora do Brasil.</p>
+      </div>
+      <div class="p-8 lg:p-9 reveal" style="background:var(--navy-800)">
+        <svg class="icon-pulse mb-5" viewBox="0 0 28 28" fill="none"><path d="M2 20h4l3-9 4 14 3-11 3 6h7" stroke="#b08d57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-serif-vd text-lg mb-2.5">Previdência</h3>
+        <p class="text-sm leading-[1.7]" style="color:var(--cream-dim)">Liberdade de tempo garantida no futuro — sem depender só de plantão.</p>
+      </div>
+      <div class="p-8 lg:p-9 reveal" style="background:var(--navy-800)">
+        <svg class="icon-pulse mb-5" viewBox="0 0 28 28" fill="none"><path d="M2 20h4l3-9 4 14 3-11 3 6h7" stroke="#b08d57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-serif-vd text-lg mb-2.5">Sucessório / Holding</h3>
+        <p class="text-sm leading-[1.7]" style="color:var(--cream-dim)">Estrutura para proteger e transferir o patrimônio à sua família com clareza.</p>
+      </div>
+      <div class="p-8 lg:p-9 flex flex-col justify-center reveal" style="background:var(--navy-700)">
+        <p class="font-serif-vd italic text-lg leading-[1.5]" style="color:var(--gold-soft)">"Um plano feito sob medida, para que o dinheiro se torne um aliado silencioso."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre" class="relative py-28 lg:py-36 border-t border-white/[.06] overflow-hidden">
+  <div class="glow w-[480px] h-[480px] bottom-[-160px] left-[-160px]" style="background:radial-gradient(circle, rgba(181,105,90,.14), transparent 70%)"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+    <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-14 lg:gap-20 items-center">
+      <div class="reveal">
+        <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[4/5]">
+          <img src="assets/renato-martin.png" alt="Renato Lopes Martin, fundador da Vindoro Wealth" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(10,26,38,.75), transparent 55%)"></div>
+          <div class="absolute left-6 right-6 bottom-6">
+            <p class="font-serif-vd text-xl" style="color:var(--cream)">Renato Lopes Martin</p>
+            <p class="eyebrow mt-1" style="color:var(--gold-soft)">Fundador · CVM &amp; ANBIMA</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Quem cuida do seu patrimônio</p>
+        <h2 class="font-serif-vd font-semibold text-3xl sm:text-[2.6rem] leading-[1.15] mt-5" style="letter-spacing:-0.01em">
+          Um médico cuidando do seu dinheiro como cuida dos seus pacientes.
+        </h2>
+        <p class="mt-6 text-base leading-[1.8]" style="color:var(--cream-dim)">
+          Antes de planejar patrimônio, Renato planejava tratamentos. Essa origem médica molda cada decisão da Vindoro Wealth: escuta atenta, diagnóstico cuidadoso e um plano que respeita o tempo escasso de quem vive de plantão em plantão.
+        </p>
+        <p class="mt-5 text-base leading-[1.8]" style="color:var(--cream-dim)">
+          Com certificações oficiais CVM e ANBIMA, ele conduz cada cliente com a mesma responsabilidade clínica que aprendeu na medicina — porque dinheiro mal cuidado também adoece uma família.
+        </p>
+        <div class="mt-10 grid grid-cols-2 gap-6 max-w-md">
+          <div class="border-t pt-4" style="border-color:rgba(244,238,226,.14)">
+            <p class="font-serif-vd text-2xl" style="color:var(--gold-soft)">CVM</p>
+            <p class="text-xs mt-1 tracking-wide" style="color:var(--cream-dim)">Certificação oficial</p>
+          </div>
+          <div class="border-t pt-4" style="border-color:rgba(244,238,226,.14)">
+            <p class="font-serif-vd text-2xl" style="color:var(--gold-soft)">ANBIMA</p>
+            <p class="text-xs mt-1 tracking-wide" style="color:var(--cream-dim)">Certificação oficial</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM É / VALORES ============ -->
+<section class="relative py-28 lg:py-36 border-t border-white/[.06]" style="background:var(--navy-800)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-14 lg:gap-20">
+      <div class="reveal">
+        <p class="eyebrow">Para quem é</p>
+        <h2 class="font-serif-vd font-semibold text-3xl leading-[1.2] mt-5" style="letter-spacing:-0.01em">
+          Feito para médicos que amam a medicina — e querem tempo para viver.
+        </h2>
+        <ul class="mt-8 space-y-5">
+          <li class="flex gap-4 reveal">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--gold)"></span>
+            <span class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">Médicos que já perceberam que só trabalhar mais não resolve.</span>
+          </li>
+          <li class="flex gap-4 reveal">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--gold)"></span>
+            <span class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">Querem menos dependência de plantões e cirurgias para viver bem.</span>
+          </li>
+          <li class="flex gap-4 reveal">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--gold)"></span>
+            <span class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">Desejam mais tempo com a família e mais segurança para o futuro.</span>
+          </li>
+          <li class="flex gap-4 reveal">
+            <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--gold)"></span>
+            <span class="text-[15px] leading-[1.7]" style="color:var(--cream-dim)">Patrimônio ou aportes na faixa de R$500 mil a R$2 milhões.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow">Valores &amp; visão</p>
+        <h2 class="font-serif-vd font-semibold text-3xl leading-[1.2] mt-5" style="letter-spacing:-0.01em">
+          Segurança, integridade, responsabilidade, serviço.
+        </h2>
+        <p class="mt-6 text-[15px] leading-[1.8]" style="color:var(--cream-dim)">
+          Esses quatro valores guiam cada recomendação da Vindoro Wealth. Não é discurso — é o critério usado antes de qualquer decisão sobre o seu patrimônio.
+        </p>
+        <div class="mt-8 rounded-2xl p-7 border" style="border-color:rgba(176,141,87,.3); background:rgba(176,141,87,.06)">
+          <p class="eyebrow" style="color:var(--gold-soft)">Nossa visão</p>
+          <p class="font-serif-vd italic text-xl leading-[1.5] mt-3" style="color:var(--cream)">
+            Ser o maior hub financeiro personalizado para médicos no Brasil.
+          </p>
+        </div>
+        <p class="mt-6 text-[15px] leading-[1.7]" style="color:var(--cream-dim)">
+          Reflexo disso: uma alta taxa de permanência e satisfação entre os clientes que já colocaram seu patrimônio nas nossas mãos.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section id="contato" class="relative py-28 lg:py-36 border-t border-white/[.06] overflow-hidden">
+  <div class="glow w-[560px] h-[560px] top-[-200px] right-[-200px]" style="background:radial-gradient(circle, rgba(176,141,87,.14), transparent 70%)"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+    <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-start">
+      <div class="reveal">
+        <p class="eyebrow">Fale com a Vindoro</p>
+        <h2 class="font-serif-vd font-semibold text-3xl sm:text-[2.6rem] leading-[1.15] mt-5 max-w-lg" style="letter-spacing:-0.01em">
+          Vamos organizar seu dinheiro com o mesmo cuidado que você dedica aos seus pacientes.
+        </h2>
+        <p class="mt-6 text-base leading-[1.75] max-w-md" style="color:var(--cream-dim)">
+          Uma conversa inicial, sem compromisso, para entender sua rotina e mostrar como um plano sob medida pode devolver tempo e segurança para sua vida.
+        </p>
+
+        <div class="mt-10 space-y-5">
+          <a href="tel:+5516981424169" class="flex items-center gap-4 group">
+            <span class="w-11 h-11 rounded-full flex items-center justify-center border" style="border-color:rgba(244,238,226,.18)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.7 15.4 19 15.6 20.3 15.6C20.9 15.6 21.3 16 21.3 16.6V20.3C21.3 20.9 20.9 21.3 20.3 21.3C10.7 21.3 2.7 13.3 2.7 3.7C2.7 3.1 3.1 2.7 3.7 2.7H7.4C8 2.7 8.4 3.1 8.4 3.7C8.4 5 8.6 6.3 9 7.5C9.1 7.9 9 8.3 8.7 8.6L6.6 10.8Z" stroke="#d9c9a8" stroke-width="1.6"/></svg>
+            </span>
+            <span class="link-underline text-[15px]" style="color:var(--cream)">+55 (16) 98142-4169</span>
+          </a>
+          <a href="mailto:renatomartin112@gmail.com" class="flex items-center gap-4 group">
+            <span class="w-11 h-11 rounded-full flex items-center justify-center border" style="border-color:rgba(244,238,226,.18)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="1.6" stroke="#d9c9a8" stroke-width="1.6"/><path d="M3.5 6L12 13L20.5 6" stroke="#d9c9a8" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="link-underline text-[15px]" style="color:var(--cream)">renatomartin112@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="reveal card rounded-2xl p-8 space-y-5" onsubmit="event.preventDefault(); this.reset(); document.getElementById('form-success').classList.remove('hidden');">
+        <div>
+          <label for="name" class="text-xs tracking-[.14em] uppercase" style="color:var(--cream-dim)">Nome</label>
+          <input id="name" type="text" required class="mt-2 w-full bg-transparent border-b py-2.5 text-[15px] outline-none transition-colors" style="border-color:rgba(244,238,226,.22); color:var(--cream)" onfocus="this.style.borderColor='#b08d57'" onblur="this.style.borderColor='rgba(244,238,226,.22)'">
+        </div>
+        <div>
+          <label for="email" class="text-xs tracking-[.14em] uppercase" style="color:var(--cream-dim)">E-mail</label>
+          <input id="email" type="email" required class="mt-2 w-full bg-transparent border-b py-2.5 text-[15px] outline-none transition-colors" style="border-color:rgba(244,238,226,.22); color:var(--cream)" onfocus="this.style.borderColor='#b08d57'" onblur="this.style.borderColor='rgba(244,238,226,.22)'">
+        </div>
+        <div>
+          <label for="msg" class="text-xs tracking-[.14em] uppercase" style="color:var(--cream-dim)">Mensagem</label>
+          <textarea id="msg" rows="3" class="mt-2 w-full bg-transparent border-b py-2.5 text-[15px] outline-none resize-none transition-colors" style="border-color:rgba(244,238,226,.22); color:var(--cream)" onfocus="this.style.borderColor='#b08d57'" onblur="this.style.borderColor='rgba(244,238,226,.22)'"></textarea>
+        </div>
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-[15px] mt-2">Enviar mensagem</button>
+        <p id="form-success" class="hidden text-sm" style="color:var(--gold-soft)">Mensagem registrada. Entraremos em contato em breve.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative border-t border-white/[.06] py-14" style="background:var(--navy-950)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+    <div class="flex items-center gap-3">
+      <svg width="26" height="26" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="53" fill="none" stroke="#c7c0b1" stroke-width="3.6"/><path d="M39 40 L60 82 L81 40" fill="none" stroke="#c7c0b1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="32" r="4.6" fill="#c7c0b1"/></svg>
+      <span class="font-serif-vd text-lg" style="color:var(--cream-dim)">Vindoro Wealth</span>
+    </div>
+    <p class="text-xs" style="color:var(--cream-dim); opacity:.6">© 2026 Vindoro Wealth. Consultoria de investimentos sob certificações CVM e ANBIMA.</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
